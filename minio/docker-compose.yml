@@ -1,0 +1,29 @@
+name: 'minio'
+services:
+  minio:
+    container_name: minio
+    image: minio/minio
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=admin123
+    networks:
+      - app-tier
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./data:/data
+      - /etc/timezone:/etc/timezone:ro
+    command: minio server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+networks:
+  app-tier:
+    name: app-tier
+    driver: bridge
+    #external: true

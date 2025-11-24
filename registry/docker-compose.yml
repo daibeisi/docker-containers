@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  registry:
+    container_name: registry
+    image: registry:latest
+    restart: unless-stopped
+    ports:
+    - "5000:5000"
+    environment:
+      TZ: Asia/Shanghai
+      EGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY: /var/lib/registry
+    volumes:
+      - /opt/data/registry:/var/lib/registry:rw
+      - /etc/timezone:/etc/timezone:ro
+    logging:
+      driver: json-file
+      options:
+        max-file: '2'
+        max-size: 50m
