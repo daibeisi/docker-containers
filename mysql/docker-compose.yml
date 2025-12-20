@@ -1,17 +1,13 @@
 version: '3.3'
 services:
   mysql:
-    image: mysql:8
+    image: mysql:8.0
     container_name: mysql
-    command: --default-authentication-plugin=mysql_native_password
     restart: always
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
-      MYSQL_DATABASE: django
-      MYSQL_USER: daibeisi
-      MYSQL_PASSWORD: 123456
+      MYSQL_ROOT_PASSWORD: admin123
       TZ: Asia/Shanghai
     volumes:
       - ./data:/var/lib/mysql
